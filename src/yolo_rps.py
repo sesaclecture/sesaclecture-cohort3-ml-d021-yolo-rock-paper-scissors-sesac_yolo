@@ -5,8 +5,6 @@ import json
 
 # TODO: 커스텀 모델 로드
 
-# TODO: Label 로드
-
 # Video capture
 cap = cv2.VideoCapture(0)
 
@@ -20,13 +18,10 @@ while True:
 
     # 추론 실행 (BGR -> RGB)
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    # TODO: 추론 전 입력 크기 보정 (640x640)
 
     results = model(rgb_frame)
 
-    # TODO: 카메라 입력의 크기(frame_h, frame_w)와 모델의 입력 크기(input_h, input_w) 구하기
-
-    # Boudning box 그리기
+    # Bounding box 그리기
     for i, obj in enumerate(results.xyxy[0]):
         # 인식결과를 표시하기 위한 좌표를 얻음
         x1, y1, x2, y2, _, cls = map(int, obj)
